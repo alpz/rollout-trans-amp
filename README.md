@@ -4,7 +4,7 @@
 
 **NeurIPS 2026**
 
-Official code release for the three PDE / climate experiments in the paper:
+Code release for experiments in the paper:
 
 | experiment | equation / data                              | directory |
 |------------|----------------------------------------------|-----------|
@@ -233,4 +233,4 @@ python train.py --eval_only \
 
 ## TODO
 
-- [ ] Add the climate model experiment.
+- [ ] Add FourCastNet experiment.
