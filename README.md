@@ -21,6 +21,27 @@ and run the scripts inside it. Each contains its own `train.py`,
 `generate_data.py` (or `download_data.py` for SST), and a small
 `utils.py` with logger / checkpoint helpers.
 
+## Data
+
+The KdV and BVE datasets used in the paper are on Hugging Face:
+<https://huggingface.co/datasets/aligner222/rollout-trans-amp>
+
+| file                   | contents                                         |
+|------------------------|--------------------------------------------------|
+| `kdv_dataset.npz`      | KdV train / val / test (256 / 120 / 120 trajectories) |
+| `kdv_6soliton_ood.npz` | KdV out-of-distribution test set (5000 steps)    |
+| `bve_dataset.h5`       | BVE vorticity trajectories with train / val / test split |
+
+Download everything into `./data`:
+
+```bash
+pip install -U huggingface_hub
+hf download aligner222/rollout-trans-amp --repo-type=dataset --local-dir data
+```
+
+The SST data is public NOAA data; see [SST](#sst--noaa-oisst-weekly) below.
+The `generate_data.py` scripts can also regenerate the KdV and BVE data.
+
 ## Requirements
 
 Python ≥ 3.9 with
